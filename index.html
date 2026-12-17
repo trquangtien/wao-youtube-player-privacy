@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy — WAO YouTube Player</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.65;color:#202124}h1{font-size:2rem}code{background:#f1f3f4;padding:1px 4px;border-radius:4px}</style></head>
+<body><h1>Privacy Policy — WAO YouTube Player</h1>
+<p>Publisher: WAO Studio<br>Effective date: 17 December 2026<br>Last updated: 17 December 2026</p>
+<p>WAO YouTube Player (&quot;the extension&quot;), published by WAO Studio, provides real-time translated dubbing and subtitles for YouTube videos. This policy explains what data the extension handles, why, where it is sent, and how long it is kept.</p>
+<h2>Data the extension handles</h2>
+<p>When you use dubbing or auto-dubbing, the extension may handle:</p>
+<ul><li>The current YouTube video ID, video title, channel ID/name, caption track language, and caption text/timing.</li>
+<li>Your extension settings: target language, voice, speech speed, original-video volume, dub volume, subtitle mode, auto-dub mode/channels, and Picture-in-Picture preference.</li>
+<li>A local history of up to 50 recently dubbed videos (video ID, title, and watched time).</li>
+<li>Local caches of transcripts and synthesized audio so replay can start faster.</li>
+<li>A temporary Microsoft speech-service token and temporary YouTube caption request URLs/tokens needed to fetch captions.</li>
+<p>The extension does not require an account. The audit of version 0.4.0 found no analytics or advertising telemetry code and no developer-operated server receiving extension data.</p>
+<h2>How data is used and shared</h2>
+<p>Data is used only to provide translated dubbing/subtitles and related user-facing controls:</p>
+<li><strong>YouTube/Google:</strong> The extension requests caption tracks and caption data from YouTube. It may use YouTube&#x27;s translated caption track. If translation is needed, caption text and source/target language codes may be sent to Google Translate (<code>translate.googleapis.com</code>). If Google text-to-speech fallback is used, translated text and language code may be sent to Google Translate TTS (<code>translate.google.com</code>).</li>
+<li><strong>Microsoft:</strong> If a Microsoft Edge voice or fallback is used, the extension requests a temporary token from <code>dev.microsofttranslator.com</code> and sends the text to be spoken, selected voice, and speech settings in SSML to a regional <code>*.tts.speech.microsoft.com</code> endpoint.</li>
+<li><strong>Local Vietnamese voices:</strong> The default Kokoro Vietnamese voices run locally in the browser using bundled model files. Kokoro speech synthesis itself does not send the spoken text to a TTS server. Translation before synthesis may still use Google as described above when the source and target languages differ.</li>
+<li>The extension does not sell user data and does not use it for personalized advertising, creditworthiness, or lending.</li>
+<p>Third-party services process data under their own terms and privacy policies. Network requests necessarily expose standard connection metadata, such as IP address and browser/network headers, to the service receiving the request.</p>
+<h2>Local storage and retention</h2>
+<li>Settings and history are stored in <code>chrome.storage.local</code> on your device. History is capped at 50 videos and can be cleared from the extension popup.</li>
+<li>Transcript and synthesized-audio caches are stored locally in IndexedDB (<code>wao_dub_cache</code>) with LRU limits (up to 200 transcripts, 500 audio entries, and about 50 MB for audio). Older entries are evicted when limits are exceeded.</li>
+<li>Temporary caption URLs/tokens and the Microsoft speech token are stored in <code>chrome.storage.session</code> and are intended to last only for the browser session.</li>
+<li>Removing the extension removes its local extension storage according to Chrome&#x27;s behavior. You can also clear history in the popup; Chrome site/extension data controls may remove cached data.</li>
+<h2>Permissions</h2>
+<li><code>storage</code>: save settings, history, and temporary session tokens.</li>
+<li><code>scripting</code>: inspect/control the YouTube player in the page context and support embedded players.</li>
+<li><code>webRequest</code>: observe YouTube caption (<code>timedtext</code>) request URLs so captions can be fetched reliably. It is limited to YouTube/YouTube-nocookie timedtext URLs.</li>
+<li><code>offscreen</code>: run the local Kokoro speech model in an offscreen document/worker.</li>
+<li>Host permissions for YouTube/YouTube-nocookie, Google Translate/TTS, and Microsoft Translator/Speech are used only for the caption, translation, and voice features described above.</li>
+<h2>Limited Use</h2>
+<p>WAO YouTube Player&#x27;s use of user data complies with the Chrome Web Store User Data Policy, including the Limited Use requirements. Data is used only to provide or improve the extension&#x27;s single purpose of translated YouTube dubbing/subtitles, is transferred only where necessary for that purpose or to comply with law, is not sold, and is not used for personalized advertising.</p>
+<h2>Changes and contact</h2>
+<p>If data practices change, this policy and the Chrome Web Store disclosures will be updated. Questions: <a href="mailto:trquangtien@gmail.com">trquangtien@gmail.com</a>.</p>
+<p>WAO YouTube Player is independent and is not affiliated with, sponsored by, or endorsed by YouTube, Google, or Microsoft.</p></body></html>
